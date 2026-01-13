@@ -1,0 +1,35 @@
+<div id="top-div">
+    <p>Pizzeria now gives you options to build your own pizza. Customize your pizza by choosing
+        ingredients from the list given below
+    </p>
+    <br>
+    <table class="table table-bordered toppings-table">
+        <tbody>
+            <tr *ngFor="let topping of toppings">
+                <td class="img-col">
+                    <img src="{{topping.image}}" width="120px" class="img-tb">
+                </td>
+                <td>{{topping.tname}} &nbsp; &nbsp; ₹{{topping.price}}</td>
+                <td class="check-add"><input type="checkbox" [checked]="pizzaService.isToppingSelected(topping)"
+                        (change)="onToppingChange($event,topping)"> &nbsp;
+                    <label>Add</label>
+                </td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td>
+                    <h3 id="total-h3">Total: ₹ <span id="total">{{pizzaService.toppingsTotal}}</span></h3>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="3">
+                    <button id="build-btn" routerLink="/cart">Build Ur Pizza</button>
+                </td>
+            </tr>
+        </tfoot>
+    </table>
+    <br>
+    <br>
+
+</div>

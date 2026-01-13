@@ -1,0 +1,60 @@
+<!-- LEFT SIDE -->
+<div class="cart-container">
+    <div class="cart-left">
+        <h3>My Cart</h3>
+
+        <div class="cart-item" *ngFor="let pizza of pizzasInCart; let i = index">
+            <img [src]="pizza.image" class="pizza-img">
+
+            <span class="col-box" [ngClass]="pizza.pizzatype === 'veg' ? 'veg' : 'nonveg'"></span>
+
+            <div class="item-info">
+                <h4>{{ pizza.name }}</h4>
+                <p>₹{{ pizza.price }}</p>
+            </div>
+
+            <div class="qty-controls">
+                <button (click)="decreaseQty(i)">-</button>
+                <span>{{ pizza.quantity }}</span>
+                <button (click)="increaseQty(i)">+</button>
+            </div>
+            <div id="multiplied-price">
+                <p>
+                    <strong> ₹{{pizza.price * (pizza.quantity ?? 1)}}</strong>
+                </p>
+            </div>
+            <div>
+                <button id="remove-pizza" (click)="removePizza(i)"><img src="/assets/trash.png" alt="trash"
+                        width="20px"></button>
+            </div>
+
+        </div>
+
+        <div class="subtotal">
+            <p>Sub Total : ₹{{ totalAmount }}</p>
+        </div>
+    </div>
+    <div class="cart-right">
+        <h3>The total amount of</h3>
+
+        <div class="summary-row">
+            <span>Pizza</span>
+            <span>₹{{ totalAmount}}</span>
+        </div>
+
+        <div class="summary-row">
+            <span>Ingredients</span>
+            <span>₹{{ pizzaService.toppingsTotal }}</span>
+        </div>
+
+        <div class="summary-total">
+            Total : ₹{{ totalAmount + pizzaService.toppingsTotal }}
+        </div>
+
+        <div class="final-buttons">
+            <button class="pay">Pay</button>
+            <button class="empty-cart" (click)="clearCart()">Clear Cart</button>
+        </div>
+    </div>
+
+    <div>

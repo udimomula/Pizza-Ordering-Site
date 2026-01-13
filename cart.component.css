@@ -1,0 +1,140 @@
+* {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+button {
+    cursor: pointer;
+}
+
+.cart-container {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+#remove-pizza {
+    background-color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.multiplied-price {
+    font-weight: bold;
+}
+
+.subtotal {
+    margin-top: 20px;
+    font-weight: bold;
+    text-align: right;
+
+}
+
+.pizza-img {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.item-info {
+    flex: 1;
+}
+
+.item-info h4 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.item-info p {
+    margin: 5px 0 0;
+    font-weight: bold;
+}
+
+.cart-left {
+    width: 65%;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 0;
+}
+
+.summary-total {
+    font-size: 18px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.pay {
+    background: #ffc107;
+    border: none;
+    padding: 10px;
+    width: 30%;
+    margin-bottom: 10px;
+    margin-right: 20px;
+}
+
+.empty-cart {
+    border: none;
+    padding: 10px;
+    width: 30%;
+    margin-bottom: 10px;
+}
+
+.clear {
+    background: #333;
+    color: #fff;
+    border: none;
+    padding: 10px;
+    width: 100%;
+}
+
+.qty-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.qty-controls button {
+    width: 30px;
+    height: 30px;
+    border: 1px solid #999;
+    background: #f5f5f5;
+    cursor: pointer;
+}
+
+.cart-right {
+    flex: 1;
+    background: #fff;
+    padding: 15px;
+    border-radius: 5px;
+}
+
+.final-buttons {
+    display: block
+}
+
+.col-box {
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    margin-right: 6px;
+    display: inline-block;
+}
+
+.veg {
+    background-color: green;
+}
+
+.nonveg {
+    background-color: red;
+}
